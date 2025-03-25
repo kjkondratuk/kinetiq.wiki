@@ -23,27 +23,6 @@ The path (local) or object name (S3) to the WASM module to execute.
   </tr>
 </table>
 
-### Sources
-
-#### KAFKA_SOURCE_BROKERS
-
-A comma-delimited list of brokers to connect to as a source for data.
-
-<table>
-  <tr>
-    <th>Type</th>
-    <td>string</td>
-  </tr>
-  <tr>
-    <th>Default</th>
-    <td>localhost:49092</td>
-  </tr>
-  <tr>
-    <th>Required</th>
-    <td>true</td>
-  </tr>
-</table>
-
 ### S3
 
 #### S3_INTEGRATION_ENABLED
@@ -120,5 +99,104 @@ The interval (in seconds) at which to poll the SQS queue for S3 change events.
   <tr>
     <th>Required</th>
     <td>false</td>
+  </tr>
+</table>
+
+### Source Configuration
+
+#### KAFKA_SOURCE_BROKERS
+
+A comma-delimited list of brokers to connect to as a source for data being processed by this processor.
+
+<table>
+  <tr>
+    <th>Type</th>
+    <td>string</td>
+  </tr>
+  <tr>
+    <th>Default</th>
+    <td>localhost:49092</td>
+  </tr>
+  <tr>
+    <th>Required</th>
+    <td>true</td>
+  </tr>
+</table>
+
+#### KAFKA_SOURCE_TOPIC
+
+The name of the topic to use as a source (input) for this processor.
+
+<table>
+  <tr>
+    <th>Type</th>
+    <td>string</td>
+  </tr>
+  <tr>
+    <th>Default</th>
+    <td>none</td>
+  </tr>
+  <tr>
+    <th>Required</th>
+    <td>true</td>
+  </tr>
+</table>
+
+#### KAFKA_CONSUMER_GROUP
+
+The name of the consumer group to use when consuming source topics.
+
+<table>
+  <tr>
+    <th>Type</th>
+    <td>string</td>
+  </tr>
+  <tr>
+    <th>Default</th>
+    <td>none</td>
+  </tr>
+  <tr>
+    <th>Required</th>
+    <td>false</td>
+  </tr>
+</table>
+
+### Destination Configuration
+
+#### KAFKA_DEST_BROKERS
+
+A comma-delimited list of brokers to connect to as a destination for data being processed by this processor.
+
+<table>
+  <tr>
+    <th>Type</th>
+    <td>string</td>
+  </tr>
+  <tr>
+    <th>Default</th>
+    <td><code>KAFKA_SOURCE_BROKERS</code></td>
+  </tr>
+  <tr>
+    <th>Required</th>
+    <td>true</td>
+  </tr>
+</table>
+
+#### KAFKA_DEST_TOPIC
+
+The name of the topic to use as a destination (output) for this processor.
+
+<table>
+  <tr>
+    <th>Type</th>
+    <td>string</td>
+  </tr>
+  <tr>
+    <th>Default</th>
+    <td>none</td>
+  </tr>
+  <tr>
+    <th>Required</th>
+    <td>true</td>
   </tr>
 </table>
