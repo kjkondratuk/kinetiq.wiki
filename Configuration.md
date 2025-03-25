@@ -617,7 +617,7 @@ The max number of bytes to send to the destination brokers in a single batch.
   </tr>
   <tr>
     <th>Default</th>
-    <td>Same as <code>franz-go</code></td>
+    <td>1000012</td>
   </tr>
   <tr>
     <th>Required</th>
@@ -636,7 +636,7 @@ The max number of records to buffer in memory when producing to the destination 
   </tr>
   <tr>
     <th>Default</th>
-    <td>Same as <code>franz-go</code></td>
+    <td>10000</td>
   </tr>
   <tr>
     <th>Required</th>
@@ -655,7 +655,7 @@ The max number of bytes to buffer in memory when producing to the destination br
   </tr>
   <tr>
     <th>Default</th>
-    <td>Same as <code>franz-go</code></td>
+    <td>Unlimited</td>
   </tr>
   <tr>
     <th>Required</th>
@@ -674,7 +674,7 @@ The number of times a produce to the destination brokers will be reattempted if 
   </tr>
   <tr>
     <th>Default</th>
-    <td>Same as <code>franz-go</code></td>
+    <td>Unlimited</td>
   </tr>
   <tr>
     <th>Required</th>
@@ -693,7 +693,7 @@ The number of milliseconds before a call to produce to the destination brokers w
   </tr>
   <tr>
     <th>Default</th>
-    <td>Same as <code>franz-go</code></td>
+    <td>10000</td>
   </tr>
   <tr>
     <th>Required</th>
@@ -713,7 +713,7 @@ before submitting a batch.
   </tr>
   <tr>
     <th>Default</th>
-    <td>Same as <code>franz-go</code></td>
+    <td>none</td>
   </tr>
   <tr>
     <th>Required</th>
@@ -723,12 +723,69 @@ before submitting a batch.
 
 #### KAFKA_PRODUCER_REQUIRED_ACKS
 
-WIP
+Acknowledgements required for successful publishing to destination brokers.  Valid values are:
+* none - no acknowledgements (high performance, data loss possible)
+* leader - acknowledgement only from the partition leader
+* all - acknowledgement from the leader and all replicas (ISRs)
+
+<table>
+  <tr>
+    <th>Type</th>
+    <td>string</td>
+  </tr>
+  <tr>
+    <th>Default</th>
+    <td><code>all</code></td>
+  </tr>
+  <tr>
+    <th>Required</th>
+    <td>false</td>
+  </tr>
+</table>
 
 #### KAFKA_PRODUCER_COMPRESSION
 
-WIP
+The compression type to use when producing to the destination brokers.  Valid values are:
+* snappy
+* gzip
+* zstd
+* lz4
+
+<table>
+  <tr>
+    <th>Type</th>
+    <td>string</td>
+  </tr>
+  <tr>
+    <th>Default</th>
+    <td><code>snappy</code></td>
+  </tr>
+  <tr>
+    <th>Required</th>
+    <td>false</td>
+  </tr>
+</table>
 
 #### KAFKA_PRODUCER_PARTITIONER
 
-WIP
+The partitioner type to use when producing to the destination brokers.  Valid values are:
+* round-robin
+* manual - message flagging not yet supported in plugin API
+* sticky
+* sticky-key
+* least-backup
+
+<table>
+  <tr>
+    <th>Type</th>
+    <td>string</td>
+  </tr>
+  <tr>
+    <th>Default</th>
+    <td><code>sticky-key</code></td>
+  </tr>
+  <tr>
+    <th>Required</th>
+    <td>false</td>
+  </tr>
+</table>
