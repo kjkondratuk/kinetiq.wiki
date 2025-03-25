@@ -75,6 +75,18 @@ method.
   </tr>
 </table>
 
+Similarly to running natively, there are two relatively easy ways to run the application with Docker:
+- git clone + docker compose
+- docker pull + docker compose
+
+### git clone + docker compose
+
+1. `git clone git@github.com:kjkondratuk/kinetiq.git`
+2. 
+
+### docker pull + docker compose
+
+
 # Development
 
 If you would like to run the application locally for development purposes, it's highly recommended to use the
@@ -94,4 +106,46 @@ Please see the relevant configuration docs to set it up for your use-case:
 
 ## S3 Change Detection Configuration
 
-
+In order to configure the application to automatically sync updates from AWS S3, a few pieces of infrastructure and
+IAM policy are necessary:
+1. An S3 bucket to host the module
+2. An SQS queue to publish events to
+3. An Event Notification policy on the bucket to enable notifications including `s3:ObjectCreated:*` events, with
+applicable filters, sent to the SQS queue 
+4. A policy on the SQS queue to allow S3 events to be published:
+   ```json
+   {
+     "Version": "2012-10-17",
+     "Id": "allow-s3-updates",
+     "Statement": [
+       {
+         "Sid": "AllowS3BucketEvents",
+         "Effect": "Allow",
+         "Principal": {
+           "Service": "s3.amazonaws.com"
+         },
+         "Action": "sqs:SendMessage",
+         "Resource": "arn:aws:sqs:<region>:<account>:<bucket>"
+       }
+     ]
+   }
+   ```
+5. A policy on the role used by the application to allow fetching objects from the bucket
+   ```json
+   {
+      "Version": "2012-10-17",
+      "Statement": [
+         {
+            "Effect": "Allow",
+            "Action": "s3:PutObject",
+            "Resource": "arn:aws:s3:::<bucket>/*"
+         }
+      ]
+   }
+   ```
+6. [Necessary configuration](Configuration.md#s3) when running kinetiq to leverge the created infrastructure:
+   - PLUGIN_REF - should be the object name
+   - S3_INTEGRATION_ENABLED - true
+   - S3_INTEGRATION_BUCKET - the above bucket name
+   - S3_INTEGRATION_CHANGE_QUEUE - the SQS URL to fetch change events from
+   - S3_INTEGRATION_POLL_INTERVAL (optional) - the interval at which to poll for events
