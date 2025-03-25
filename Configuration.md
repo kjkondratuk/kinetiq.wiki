@@ -285,7 +285,7 @@ The username to use when authenticating via `plain`, `sasl-scram-256`, and `sasl
   </tr>
   <tr>
     <th>Required</th>
-    <td>false</td>
+    <td>true, for <code>plain</code>, <code>sasl-scram-256</code>, and <code>sasl-scram-512</code></td>
   </tr>
 </table>
 
@@ -304,7 +304,7 @@ The password to use when authenticating via `plain`, `sasl-scram-256`, and `sasl
   </tr>
   <tr>
     <th>Required</th>
-    <td>false</td>
+    <td>true, for <code>plain</code>, <code>sasl-scram-256</code>, and <code>sasl-scram-512</code></td>
   </tr>
 </table>
 
@@ -342,7 +342,7 @@ The OAuth token to use when authenticating via `oauth` with source brokers.
   </tr>
   <tr>
     <th>Required</th>
-    <td>false</td>
+    <td>true, for <code>oauth</code></td>
   </tr>
 </table>
 
@@ -525,7 +525,7 @@ The username to use when authenticating via `plain`, `sasl-scram-256`, and `sasl
   </tr>
   <tr>
     <th>Required</th>
-    <td>false</td>
+    <td>true, for <code>plain</code>, <code>sasl-scram-256</code>, and <code>sasl-scram-512</code></td>
   </tr>
 </table>
 
@@ -544,7 +544,7 @@ The password to use when authenticating via `plain`, `sasl-scram-256`, and `sasl
   </tr>
   <tr>
     <th>Required</th>
-    <td>false</td>
+    <td>true, for <code>plain</code>, <code>sasl-scram-256</code>, and <code>sasl-scram-512</code></td>
   </tr>
 </table>
 
@@ -582,7 +582,7 @@ The OAuth token to use when authenticating via `oauth` with destination brokers.
   </tr>
   <tr>
     <th>Required</th>
-    <td>false</td>
+    <td>true, for <code>oauth</code></td>
   </tr>
 </table>
 
