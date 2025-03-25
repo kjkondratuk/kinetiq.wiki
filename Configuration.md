@@ -223,6 +223,8 @@ A configurable timeout for connections to the source brokers (in milliseconds).
   </tr>
 </table>
 
+### Consumer SASL/IAM Configuration
+
 #### KAFKA_CONSUMER_SASL_MECHANISM
 
 The SASL mechanism (if any) to use when connecting to source brokers.  Valid values are:
@@ -463,149 +465,6 @@ A configurable timeout for connections to the destination brokers (in millisecon
   </tr>
 </table>
 
-#### KAFKA_PRODUCER_SASL_MECHANISM
-
-The SASL mechanism (if any) to use when connecting to destination brokers.  Valid values are:
-* `plain` - experimental
-* `sasl-scram-256`
-* `sasl-scram-512`
-* `oauth` - experimental
-* `aws-iam`
-
-<table>
-  <tr>
-    <th>Type</th>
-    <td>number</td>
-  </tr>
-  <tr>
-    <th>Default</th>
-    <td>none</td>
-  </tr>
-  <tr>
-    <th>Required</th>
-    <td>false</td>
-  </tr>
-</table>
-
-#### KAFKA_PRODUCER_OAUTH_EXTENSIONS
-
-The map of string values to use as OAuth extensions when authenticating with destination brokers.  The format will be like:
-
-```text
-extension1=value1,extension2=value2,extension3=value3
-```
-
-<table>
-  <tr>
-    <th>Type</th>
-    <td>map</td>
-  </tr>
-  <tr>
-    <th>Default</th>
-    <td>none</td>
-  </tr>
-  <tr>
-    <th>Required</th>
-    <td>false</td>
-  </tr>
-</table>
-
-#### KAFKA_PRODUCER_SASL_USER
-
-The username to use when authenticating via `plain`, `sasl-scram-256`, and `sasl-scram-512` with destination brokers.
-
-<table>
-  <tr>
-    <th>Type</th>
-    <td>string</td>
-  </tr>
-  <tr>
-    <th>Default</th>
-    <td>none</td>
-  </tr>
-  <tr>
-    <th>Required</th>
-    <td>true, for <code>plain</code>, <code>sasl-scram-256</code>, and <code>sasl-scram-512</code></td>
-  </tr>
-</table>
-
-#### KAFKA_PRODUCER_SASL_PASSWORD
-
-The password to use when authenticating via `plain`, `sasl-scram-256`, and `sasl-scram-512` with destination brokers.
-
-<table>
-  <tr>
-    <th>Type</th>
-    <td>string</td>
-  </tr>
-  <tr>
-    <th>Default</th>
-    <td>none</td>
-  </tr>
-  <tr>
-    <th>Required</th>
-    <td>true, for <code>plain</code>, <code>sasl-scram-256</code>, and <code>sasl-scram-512</code></td>
-  </tr>
-</table>
-
-#### KAFKA_PRODUCER_SASL_ZID
-
-The zid to use when authenticating via `plain`, `sasl-scram-256`, and `sasl-scram-512` with destination brokers.
-
-<table>
-  <tr>
-    <th>Type</th>
-    <td>string</td>
-  </tr>
-  <tr>
-    <th>Default</th>
-    <td>none</td>
-  </tr>
-  <tr>
-    <th>Required</th>
-    <td>false</td>
-  </tr>
-</table>
-
-#### KAFKA_PRODUCER_SASL_TOKEN
-
-The OAuth token to use when authenticating via `oauth` with destination brokers.
-
-<table>
-  <tr>
-    <th>Type</th>
-    <td>string</td>
-  </tr>
-  <tr>
-    <th>Default</th>
-    <td>none</td>
-  </tr>
-  <tr>
-    <th>Required</th>
-    <td>true, for <code>oauth</code></td>
-  </tr>
-</table>
-
-#### KAFKA_PRODUCER_SASL_TOKEN_AUTH
-
-A flag to indicate whether to use `tokenauth` when authenticating with `sasl-scram-256` or `sasl-scram-512` with
-destination brokers.
-
-<table>
-  <tr>
-    <th>Type</th>
-    <td>bool</td>
-  </tr>
-  <tr>
-    <th>Default</th>
-    <td>false</td>
-  </tr>
-  <tr>
-    <th>Required</th>
-    <td>false</td>
-  </tr>
-</table>
-
 #### KAFKA_PRODUCER_BATCH_MAX_BYTES
 
 The max number of bytes to send to the destination brokers in a single batch.
@@ -783,6 +642,151 @@ The partitioner type to use when producing to the destination brokers.  Valid va
   <tr>
     <th>Default</th>
     <td><code>sticky-key</code></td>
+  </tr>
+  <tr>
+    <th>Required</th>
+    <td>false</td>
+  </tr>
+</table>
+
+### Producer SASL/IAM Configuration
+
+#### KAFKA_PRODUCER_SASL_MECHANISM
+
+The SASL mechanism (if any) to use when connecting to destination brokers.  Valid values are:
+* `plain` - experimental
+* `sasl-scram-256`
+* `sasl-scram-512`
+* `oauth` - experimental
+* `aws-iam`
+
+<table>
+  <tr>
+    <th>Type</th>
+    <td>number</td>
+  </tr>
+  <tr>
+    <th>Default</th>
+    <td>none</td>
+  </tr>
+  <tr>
+    <th>Required</th>
+    <td>false</td>
+  </tr>
+</table>
+
+#### KAFKA_PRODUCER_OAUTH_EXTENSIONS
+
+The map of string values to use as OAuth extensions when authenticating with destination brokers.  The format will be like:
+
+```text
+extension1=value1,extension2=value2,extension3=value3
+```
+
+<table>
+  <tr>
+    <th>Type</th>
+    <td>map</td>
+  </tr>
+  <tr>
+    <th>Default</th>
+    <td>none</td>
+  </tr>
+  <tr>
+    <th>Required</th>
+    <td>false</td>
+  </tr>
+</table>
+
+#### KAFKA_PRODUCER_SASL_USER
+
+The username to use when authenticating via `plain`, `sasl-scram-256`, and `sasl-scram-512` with destination brokers.
+
+<table>
+  <tr>
+    <th>Type</th>
+    <td>string</td>
+  </tr>
+  <tr>
+    <th>Default</th>
+    <td>none</td>
+  </tr>
+  <tr>
+    <th>Required</th>
+    <td>true, for <code>plain</code>, <code>sasl-scram-256</code>, and <code>sasl-scram-512</code></td>
+  </tr>
+</table>
+
+#### KAFKA_PRODUCER_SASL_PASSWORD
+
+The password to use when authenticating via `plain`, `sasl-scram-256`, and `sasl-scram-512` with destination brokers.
+
+<table>
+  <tr>
+    <th>Type</th>
+    <td>string</td>
+  </tr>
+  <tr>
+    <th>Default</th>
+    <td>none</td>
+  </tr>
+  <tr>
+    <th>Required</th>
+    <td>true, for <code>plain</code>, <code>sasl-scram-256</code>, and <code>sasl-scram-512</code></td>
+  </tr>
+</table>
+
+#### KAFKA_PRODUCER_SASL_ZID
+
+The zid to use when authenticating via `plain`, `sasl-scram-256`, and `sasl-scram-512` with destination brokers.
+
+<table>
+  <tr>
+    <th>Type</th>
+    <td>string</td>
+  </tr>
+  <tr>
+    <th>Default</th>
+    <td>none</td>
+  </tr>
+  <tr>
+    <th>Required</th>
+    <td>false</td>
+  </tr>
+</table>
+
+#### KAFKA_PRODUCER_SASL_TOKEN
+
+The OAuth token to use when authenticating via `oauth` with destination brokers.
+
+<table>
+  <tr>
+    <th>Type</th>
+    <td>string</td>
+  </tr>
+  <tr>
+    <th>Default</th>
+    <td>none</td>
+  </tr>
+  <tr>
+    <th>Required</th>
+    <td>true, for <code>oauth</code></td>
+  </tr>
+</table>
+
+#### KAFKA_PRODUCER_SASL_TOKEN_AUTH
+
+A flag to indicate whether to use `tokenauth` when authenticating with `sasl-scram-256` or `sasl-scram-512` with
+destination brokers.
+
+<table>
+  <tr>
+    <th>Type</th>
+    <td>bool</td>
+  </tr>
+  <tr>
+    <th>Default</th>
+    <td>false</td>
   </tr>
   <tr>
     <th>Required</th>

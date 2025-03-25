@@ -1,11 +1,97 @@
-# For Building Plugins
+# Running the Application
 
-Some plugin content
+There are several possible workflows for doing plugin development depending upon your comfort with
+various tools and this project.  Hopefully one of the below solutions meets your needs!  Please note that debugging the
+web assembly module itself is not possible at this time due to a
+[lack of debugger support](https://github.com/golang/go/wiki/WebAssembly/82e6ac475a6d498dc0c2cb8de98d75a255133375#debugging)
+in golang webassembly compliation.
 
-# For Development
+## Native
 
-Some dev content
+<table>
+  <tr>
+    <th>Pros</th>
+    <td>Simple, eases server debugging</td>
+  </tr>
+  <tr>
+    <th>Cons</th>
+    <td>More setup and configuration involved</td>
+  </tr>
+  <tr>
+    <th>Requirements</th>
+    <td><ul><li>A modern (>=1.24.1) go toolchain</li><li>a local or remote Kafka cluster to connect to</li></td>
+  </tr>
+</table>
 
-# For Production
+There are two different ways you can accomplish this:
+- go install
+- git clone
 
-Some prod content
+### go install
+The go install method involves doing the following:
+1. `go install github.com/kjkondratuk/kinetiq`
+2. Ensure `$GOBIN` is on your `$PATH`
+3. Run `kinetiq` eg:
+    ```shell
+    PLUGIN_REF=<path_to_your_module> KAFKA_SOURCE_TOPIC=<source_topic_name> KAFKA_DEST_TOPIC=<dest_topic_name> KAFKA_SOURCE_BROKERS=<source_brokers> KAFKA_DEST_BROKERS=<dest_brokers> kinetiq
+    ```
+    Where the above configuration corresponds to your environment.  If you are connecting to AWS IAM or SASL secured
+brokers, or have other custom configuration requirements, please see
+[Consumer Auth Configuration](Configuration.md#consumer-sasliam-configuration) or
+[Producer Auth Configuration](Configuration.md#producer-sasliam-configuration) relevant to your desired authentication
+method.
+
+### git clone
+The git clone method makes it easiest to debug the server in your IDE, since you'll have the code locally as well.  To
+run it simply:
+1. `git clone git@github.com:kjkondratuk/kinetiq.git`
+2. `cd kinetiq`
+3. `go build`
+4. `chmod +x kinetiq`
+5. Run:
+    ```shell
+   PLUGIN_REF=<path_to_your_module> KAFKA_SOURCE_TOPIC=<source_topic_name> KAFKA_DEST_TOPIC=<dest_topic_name> KAFKA_SOURCE_BROKERS=<source_brokers> KAFKA_DEST_BROKERS=<dest_brokers> ./kinetiq
+    ```
+    Where the above configuration corresponds to your environment.  If you are connecting to AWS IAM or SASL secured
+brokers, or have other custom configuration requirements, please see
+[Consumer Auth Configuration](Configuration.md#consumer-sasliam-configuration) or
+[Producer Auth Configuration](Configuration.md#producer-sasliam-configuration) relevant to your desired authentication
+method.
+
+## Docker
+
+<table>
+  <tr>
+    <th>Pros</th>
+    <td>Easy, minimal configuration</td>
+  </tr>
+  <tr>
+    <th>Cons</th>
+    <td>Requires remote debug configuration for server debugging</td>
+  </tr>
+  <tr>
+    <th>Requirements</th>
+    <td><ul><li>A modern (>=1.24.1) go toolchain</li><li>a local or remote Kafka cluster to connect to</li></td>
+  </tr>
+</table>
+
+# Development
+
+If you would like to run the application locally for development purposes, it's highly recommended to use the
+[docker instructions](#Docker) above.
+
+# Production
+
+While this application is still a work in progress and is not widely utilized in production, it is possible to do so and
+there are some special considerations for its deployment for production purposes.
+
+## Use A Kafka Security Mechanism
+
+Generally, a secured channel (not none/plain) should be used for communication with your Kafka brokers over a network. 
+Please see the relevant configuration docs to set it up for your use-case:
+- [Consumer Auth Configuration](Configuration.md#consumer-sasliam-configuration)
+- [Producer Auth Configuration](Configuration.md#producer-sasliam-configuration)
+
+## S3 Change Detection Configuration
+
+
