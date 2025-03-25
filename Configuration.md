@@ -605,3 +605,130 @@ destination brokers.
     <td>false</td>
   </tr>
 </table>
+
+#### KAFKA_PRODUCER_BATCH_MAX_BYTES
+
+The max number of bytes to send to the destination brokers in a single batch.
+
+<table>
+  <tr>
+    <th>Type</th>
+    <td>number</td>
+  </tr>
+  <tr>
+    <th>Default</th>
+    <td>Same as <code>franz-go</code></td>
+  </tr>
+  <tr>
+    <th>Required</th>
+    <td>false</td>
+  </tr>
+</table>
+
+#### KAFKA_PRODUCER_MAX_BUFFERED_RECORDS
+
+The max number of records to buffer in memory when producing to the destination brokers.
+
+<table>
+  <tr>
+    <th>Type</th>
+    <td>number</td>
+  </tr>
+  <tr>
+    <th>Default</th>
+    <td>Same as <code>franz-go</code></td>
+  </tr>
+  <tr>
+    <th>Required</th>
+    <td>false</td>
+  </tr>
+</table>
+
+#### KAFKA_PRODUCER_MAX_BUFFERED_BYTES
+
+The max number of bytes to buffer in memory when producing to the destination brokers.
+
+<table>
+  <tr>
+    <th>Type</th>
+    <td>number</td>
+  </tr>
+  <tr>
+    <th>Default</th>
+    <td>Same as <code>franz-go</code></td>
+  </tr>
+  <tr>
+    <th>Required</th>
+    <td>false</td>
+  </tr>
+</table>
+
+#### KAFKA_PRODUCER_RECORD_RETRIES
+
+The number of times a produce to the destination brokers will be reattempted if a retryable failure is encountered.
+
+<table>
+  <tr>
+    <th>Type</th>
+    <td>number</td>
+  </tr>
+  <tr>
+    <th>Default</th>
+    <td>Same as <code>franz-go</code></td>
+  </tr>
+  <tr>
+    <th>Required</th>
+    <td>false</td>
+  </tr>
+</table>
+
+#### KAFKA_PRODUCER_TIMEOUT_MS
+
+The number of milliseconds before a call to produce to the destination brokers will timeout.
+
+<table>
+  <tr>
+    <th>Type</th>
+    <td>number</td>
+  </tr>
+  <tr>
+    <th>Default</th>
+    <td>Same as <code>franz-go</code></td>
+  </tr>
+  <tr>
+    <th>Required</th>
+    <td>false</td>
+  </tr>
+</table>
+
+#### KAFKA_PRODUCER_LINGER_MS
+
+Commonly used in low-throughput scenarios to help latency.  The number of milliseconds to wait for additional records
+before submitting a batch.
+
+<table>
+  <tr>
+    <th>Type</th>
+    <td>number</td>
+  </tr>
+  <tr>
+    <th>Default</th>
+    <td>Same as <code>franz-go</code></td>
+  </tr>
+  <tr>
+    <th>Required</th>
+    <td>false</td>
+  </tr>
+</table>
+
+#### KAFKA_PRODUCER_REQUIRED_ACKS
+
+WIP
+
+#### KAFKA_PRODUCER_COMPRESSION
+
+WIP
+
+#### KAFKA_PRODUCER_PARTITIONER
+
+WIP
