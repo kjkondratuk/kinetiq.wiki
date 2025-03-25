@@ -249,7 +249,7 @@ The SASL mechanism (if any) to use when connecting to source brokers.  Valid val
 
 #### KAFKA_CONSUMER_OAUTH_EXTENSIONS
 
-The map of string values to use as OAuth extensions when authenticating.  The format will be like:
+The map of string values to use as OAuth extensions when authenticating with source brokers.  The format will be like:
 
 ```text
 extension1=value1,extension2=value2,extension3=value3
@@ -272,7 +272,7 @@ extension1=value1,extension2=value2,extension3=value3
 
 #### KAFKA_CONSUMER_SASL_USER
 
-The username to use when authenticating via `plain`, `sasl-scram-256`, and `sasl-scram-512`.
+The username to use when authenticating via `plain`, `sasl-scram-256`, and `sasl-scram-512` with source brokers.
 
 <table>
   <tr>
@@ -291,7 +291,7 @@ The username to use when authenticating via `plain`, `sasl-scram-256`, and `sasl
 
 #### KAFKA_CONSUMER_SASL_PASSWORD
 
-The password to use when authenticating via `plain`, `sasl-scram-256`, and `sasl-scram-512`.
+The password to use when authenticating via `plain`, `sasl-scram-256`, and `sasl-scram-512` with source brokers.
 
 <table>
   <tr>
@@ -310,7 +310,7 @@ The password to use when authenticating via `plain`, `sasl-scram-256`, and `sasl
 
 #### KAFKA_CONSUMER_SASL_ZID
 
-The zid to use when authenticating via `plain`, `sasl-scram-256`, and `sasl-scram-512`.
+The zid to use when authenticating via `plain`, `sasl-scram-256`, and `sasl-scram-512` with source brokers.
 
 <table>
   <tr>
@@ -329,7 +329,7 @@ The zid to use when authenticating via `plain`, `sasl-scram-256`, and `sasl-scra
 
 #### KAFKA_CONSUMER_SASL_TOKEN
 
-The OAuth token to use when authenticating via `oauth`.
+The OAuth token to use when authenticating via `oauth` with source brokers.
 
 <table>
   <tr>
@@ -348,7 +348,8 @@ The OAuth token to use when authenticating via `oauth`.
 
 #### KAFKA_CONSUMER_SASL_TOKEN_AUTH
 
-A flag to indicate whether to use `tokenauth` when authenticating with `sasl-scram-256` or `sasl-scram-512`.
+A flag to indicate whether to use `tokenauth` when authenticating with `sasl-scram-256` or `sasl-scram-512` with source
+brokers.
 
 <table>
   <tr>
@@ -402,5 +403,205 @@ The name of the topic to use as a destination (output) for this processor.
   <tr>
     <th>Required</th>
     <td>true</td>
+  </tr>
+</table>
+
+#### KAFKA_DEST_TOPIC
+
+The name of the topic to use as a destination (output) for this processor.
+
+<table>
+  <tr>
+    <th>Type</th>
+    <td>string</td>
+  </tr>
+  <tr>
+    <th>Default</th>
+    <td>none</td>
+  </tr>
+  <tr>
+    <th>Required</th>
+    <td>true</td>
+  </tr>
+</table>
+
+#### KAFKA_PRODUCER_TLS_ENABLED
+
+Enables TLS for secure connections to destination brokers.
+
+<table>
+  <tr>
+    <th>Type</th>
+    <td>bool</td>
+  </tr>
+  <tr>
+    <th>Default</th>
+    <td>false</td>
+  </tr>
+  <tr>
+    <th>Required</th>
+    <td>false</td>
+  </tr>
+</table>
+
+#### KAFKA_PRODUCER_DIAL_TIMEOUT_MS
+
+A configurable timeout for connections to the destination brokers (in milliseconds).
+
+<table>
+  <tr>
+    <th>Type</th>
+    <td>number</td>
+  </tr>
+  <tr>
+    <th>Default</th>
+    <td>10000</td>
+  </tr>
+  <tr>
+    <th>Required</th>
+    <td>false</td>
+  </tr>
+</table>
+
+#### KAFKA_PRODUCER_SASL_MECHANISM
+
+The SASL mechanism (if any) to use when connecting to destination brokers.  Valid values are:
+* `plain` - experimental
+* `sasl-scram-256`
+* `sasl-scram-512`
+* `oauth` - experimental
+* `aws-iam`
+
+<table>
+  <tr>
+    <th>Type</th>
+    <td>number</td>
+  </tr>
+  <tr>
+    <th>Default</th>
+    <td>none</td>
+  </tr>
+  <tr>
+    <th>Required</th>
+    <td>false</td>
+  </tr>
+</table>
+
+#### KAFKA_PRODUCER_OAUTH_EXTENSIONS
+
+The map of string values to use as OAuth extensions when authenticating with destination brokers.  The format will be like:
+
+```text
+extension1=value1,extension2=value2,extension3=value3
+```
+
+<table>
+  <tr>
+    <th>Type</th>
+    <td>map</td>
+  </tr>
+  <tr>
+    <th>Default</th>
+    <td>none</td>
+  </tr>
+  <tr>
+    <th>Required</th>
+    <td>false</td>
+  </tr>
+</table>
+
+#### KAFKA_PRODUCER_SASL_USER
+
+The username to use when authenticating via `plain`, `sasl-scram-256`, and `sasl-scram-512` with destination brokers.
+
+<table>
+  <tr>
+    <th>Type</th>
+    <td>string</td>
+  </tr>
+  <tr>
+    <th>Default</th>
+    <td>none</td>
+  </tr>
+  <tr>
+    <th>Required</th>
+    <td>false</td>
+  </tr>
+</table>
+
+#### KAFKA_PRODUCER_SASL_PASSWORD
+
+The password to use when authenticating via `plain`, `sasl-scram-256`, and `sasl-scram-512` with destination brokers.
+
+<table>
+  <tr>
+    <th>Type</th>
+    <td>string</td>
+  </tr>
+  <tr>
+    <th>Default</th>
+    <td>none</td>
+  </tr>
+  <tr>
+    <th>Required</th>
+    <td>false</td>
+  </tr>
+</table>
+
+#### KAFKA_PRODUCER_SASL_ZID
+
+The zid to use when authenticating via `plain`, `sasl-scram-256`, and `sasl-scram-512` with destination brokers.
+
+<table>
+  <tr>
+    <th>Type</th>
+    <td>string</td>
+  </tr>
+  <tr>
+    <th>Default</th>
+    <td>none</td>
+  </tr>
+  <tr>
+    <th>Required</th>
+    <td>false</td>
+  </tr>
+</table>
+
+#### KAFKA_PRODUCER_SASL_TOKEN
+
+The OAuth token to use when authenticating via `oauth` with destination brokers.
+
+<table>
+  <tr>
+    <th>Type</th>
+    <td>string</td>
+  </tr>
+  <tr>
+    <th>Default</th>
+    <td>none</td>
+  </tr>
+  <tr>
+    <th>Required</th>
+    <td>false</td>
+  </tr>
+</table>
+
+#### KAFKA_PRODUCER_SASL_TOKEN_AUTH
+
+A flag to indicate whether to use `tokenauth` when authenticating with `sasl-scram-256` or `sasl-scram-512` with
+destination brokers.
+
+<table>
+  <tr>
+    <th>Type</th>
+    <td>bool</td>
+  </tr>
+  <tr>
+    <th>Default</th>
+    <td>false</td>
+  </tr>
+  <tr>
+    <th>Required</th>
+    <td>false</td>
   </tr>
 </table>
