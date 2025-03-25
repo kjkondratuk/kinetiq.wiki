@@ -75,6 +75,6 @@ The bucket to listen for file changes on when reloading the WASM module.
   </tr>
   <tr>
     <th>Required</th>
-    <td>When `S3_INTEGRATION_ENABLED` is `true`</td>
+    <td>When <code>S3_INTEGRATION_ENABLED</code> is <code>true</code></td>
   </tr>
 </table>
