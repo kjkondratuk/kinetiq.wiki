@@ -148,6 +148,13 @@ Then, just run:
 docker compose up -d
 ```
 
+Also, please note the volume specified for the kinetiq container.  You will need to have a compiled plugin to execute.  If
+you do not have your own, you can compile one of the examples in the project repo like:
+```shell
+make build-test-module MODULE=<module_name>
+```
+And either move it to the volume location or update the volume to point to the produced WASM.
+
 # Development
 
 If you would like to run the application locally for development purposes, it's highly recommended to use the
