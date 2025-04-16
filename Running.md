@@ -75,17 +75,78 @@ method.
   </tr>
 </table>
 
-Similarly to running natively, there are two relatively easy ways to run the application with Docker:
+Similarly to running natively, there are two relatively easy ways to run the application (using your own WASM module)
+with Docker:
 - git clone + docker compose
 - docker pull + docker compose
 
 ### git clone + docker compose
 
 1. `git clone git@github.com:kjkondratuk/kinetiq.git`
-2. 
+2. `cd kinetiq`
+3. Build your web assembly module 
+4. Update the docker compose to mount your web assembly module, or copy it to `examples/test_module/test_module.wasm` 
+5. `docker compose up -d`
 
-### docker pull + docker compose
+### docker compose + Docker Hub
 
+Use the following `docker-compose.yml` file:
+```yaml
+services:
+  # A local zookeeper to manage the broker (optional with KRaft)
+    zookeeper:
+        container_name: zookeeper
+        image: confluentinc/cp-zookeeper:7.4.3
+        environment:
+            ZOOKEEPER_CLIENT_PORT: 2181
+            ZOOKEEPER_TICK_TIME: 2000
+  # A single kafka broker node
+    kafka:
+        container_name: kafka
+        image: confluentinc/cp-kafka:7.4.3
+        ports:
+            - "49092:49092"
+        depends_on:
+            - zookeeper
+        environment:
+            KAFKA_BROKER_ID: 1
+            KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+            KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,PLAINTEXT_HOST://localhost:49092
+            KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+            KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+            KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+  # A UI to view/manage kafka topics
+    kafka-ui:
+       container_name: kafka-ui
+       image: ghcr.io/kafbat/kafka-ui:latest
+       ports:
+          - "10015:8080"
+       depends_on:
+          - kafka
+       environment:
+          KAFKA_CLUSTERS_0_NAME: local
+          KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:9092
+  # The kinetiq container, from Docker Hub, configured to use the local single-broker Kafka cluster
+    kinetiq:
+        container_name: kinetiq
+        image: paintface07/kinetiq:latest
+        ports:
+            - "8080:8080"
+        environment:
+            KAFKA_SOURCE_TOPIC: kinetiq-test-topic
+            KAFKA_DEST_TOPIC: kinetiq-test-topic-out
+            KAFKA_SOURCE_BROKERS: kafka:9092
+            PLUGIN_REF: ./examples/test_module/test_module.wasm
+        volumes:
+            - ./examples/test_module_complex/test_module.wasm:/root/examples/test_module/test_module.wasm:ro
+        depends_on:
+            - kafka
+```
+
+Then, just run:
+```shell
+docker compose up -d
+```
 
 # Development
 
@@ -143,7 +204,7 @@ applicable filters, sent to the SQS queue
       ]
    }
    ```
-6. [Necessary configuration](Configuration.md#s3) when running kinetiq to leverge the created infrastructure:
+6. [Necessary configuration](Configuration.md#s3) when running kinetiq to leverage the created infrastructure:
    - PLUGIN_REF - should be the object name
    - S3_INTEGRATION_ENABLED - true
    - S3_INTEGRATION_BUCKET - the above bucket name
